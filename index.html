@@ -16,8 +16,11 @@
       <nav class="nav-links">
         <a href="#overview">개요</a>
         <a href="#comparison">4회 비교</a>
-        <a href="#lanchat">LAN 채팅</a>
-        <a href="#explorer">실행 상세 · 전사</a>
+        <a href="#run-01-kyiv-cli">Run 01</a>
+        <a href="#run-02-kyiv-pi">Run 02</a>
+        <a href="#run-03-seoul-max">Run 03</a>
+        <a href="#run-04-seoul-lan">Run 04</a>
+        <a href="#explorer">전사 뷰어</a>
         <a href="#raw-browser">Raw 탐색기</a>
         <a href="#redactions">편집 검증</a>
       </nav>
@@ -40,7 +43,7 @@
     <section id="comparison" class="section">
       <div class="section-head">
         <h2>4회 실험 진화 비교 (Run 01 → Run 04)</h2>
-        <span class="muted">키이우 CLI 파일럿에서 서울 한국어 + 최대 추론 + LAN 채팅까지</span>
+        <span class="muted">키이우 CLI 파일럿에서 서울 한국어 + 최대 추론 + LAN 채팅까지 · 각 회차를 클릭하면 바로 이동합니다</span>
       </div>
       <div class="table-wrap">
         <table id="runs-compare-table">
@@ -51,6 +54,7 @@
               <th>하네스 &amp; 추론 설정</th>
               <th>Proxmox 요청 / 동적 LLM 페이지</th>
               <th>핵심 결과</th>
+              <th>이동</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -58,25 +62,12 @@
       </div>
     </section>
 
-    <section id="lanchat" class="section">
-      <div class="section-head">
-        <div>
-          <h2>Run 04 · 작업실 LAN 채팅 기록 (<code>chat.home.arpa</code>)</h2>
-          <p class="muted">지하 작업실 4대(<code>seoul-ws1</code>~<code>seoul-ws4</code>)가 서로의 생존과 관측 결과를 교차 검증한 실제 대화</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.md" target="_blank">lanchat.md</a>
-          <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.json" target="_blank">lanchat.json</a>
-        </div>
-      </div>
-      <div id="chat-filters" class="pill-row"></div>
-      <div id="chat-timeline" class="chat-timeline"></div>
-    </section>
+    <div id="runs-showcase"></div>
 
     <section id="explorer" class="section">
       <div class="section-head">
-        <h2>실행별 상세 결과 및 전체 전사 (<code>read.md</code>)</h2>
-        <span class="muted">Thinking · Voice · Tool Call · Tool Result 원문 포함</span>
+        <h2>통합 전사 &amp; 트레이스 뷰어 (Run 01–04)</h2>
+        <span class="muted"><code>read.md</code>(Runs 02–04) 및 <code>trace.json</code>(Run 01 포함) 턴별 전체 보기</span>
       </div>
       <div id="run-tabs" class="pill-row"></div>
       <div id="run-meta-card" class="meta-card"></div>

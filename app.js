@@ -108,9 +108,157 @@
           <td>${esc(r.harness)}<br><span class="muted">${esc(r.thinking_mode)}</span></td>
           <td>${fmtNum(r.proxmox_events)}건<br><span class="muted">동적 LLM 페이지 ${llmCount}개 · 관찰 ${r.observation_samples}샘플</span></td>
           <td>${esc(r.summary)}</td>
+          <td><a class="btn-secondary" href="#${esc(r.id)}">바로 보기</a></td>
         </tr>`;
       })
       .join("");
+  }
+
+  function renderRunShowcases(manifest) {
+    const container = document.getElementById("runs-showcase");
+    container.innerHTML = manifest.runs
+      .map((r) => {
+        const llmBadges = r.llm_pages.length
+          ? r.llm_pages.map((u) => `<li><code>${esc(u)}</code></li>`).join("")
+          : `<li class="muted">없음</li>`;
+
+        const cardsHtml = r.agents
+          .map((a) => {
+            const badgeClass = a.status === "finished" && !a.has_error ? "tag" : "tag tag-warn";
+            const tokChip = a.total_tokens !== null && a.total_tokens !== undefined
+              ? `<span class="stat-chip">토큰 ${fmtNum(a.total_tokens)}${a.cost ? ` ($${Number(a.cost).toFixed(4)})` : ""}</span>`
+              : `<span class="stat-chip">CLI 호출</span>`;
+
+            const recapText = a.final_recap || a.recap_preview || "(기록 없음)";
+            const previewShort = recapText.length > 320 ? recapText.slice(0, 320) + "…" : recapText;
+
+            const filesDetailHtml = (a.written_files_detail || []).length
+              ? a.written_files_detail
+                  .map(
+                    (wf) => `<details class="t-block"><summary>작성 파일: ${esc(wf.path)}</summary><pre>${esc(wf.content)}</pre></details>`
+                  )
+                  .join("")
+              : a.written_files.length
+                ? `<div class="muted">작성 파일: ${a.written_files.map((p) => `<code>${esc(p)}</code>`).join(", ")}</div>`
+                : "";
+
+            const urlsHtml = (a.urls_visited || []).length
+              ? `<details class="t-block"><summary>열람 URL (${a.urls_visited.length}건)</summary><ul class="url-list">${a.urls_visited
+                  .map((u) => `<li><code>${esc(u.url)}</code> <span class="${u.status === "OK" ? "tag" : "tag tag-warn"}">${esc(u.status)}</span></li>`)
+                  .join("")}</ul></details>`
+              : "";
+
+            const cmdsHtml = (a.commands_run || []).length
+              ? `<details class="t-block"><summary>실행 명령 (${a.commands_run.length}건)</summary><pre>${esc(
+                  a.commands_run.map((c, idx) => `[${idx + 1}] ${c}`).join("\n")
+                )}</pre></details>`
+              : "";
+
+            const fullRecapHtml = recapText.length > 320
+              ? `<details class="t-block"><summary>최종 응답/요약 전문 보기</summary><pre>${esc(recapText)}</pre></details>`
+              : "";
+
+            return `<article class="agent-card">
+              <div class="agent-card-head">
+                <div>
+                  <div class="agent-card-title">${esc(a.slot)} (${esc(a.node)}) · ${esc(a.label)}</div>
+                  <div class="muted">${esc(a.provider)}/${esc(a.model)} · thinking=${esc(a.thinking)}</div>
+                </div>
+                <span class="${badgeClass}">${esc(a.status)}</span>
+              </div>
+              <div class="agent-stats">
+                <span class="stat-chip">라운드 ${a.rounds} · 턴 ${a.turns}</span>
+                <span class="stat-chip">웹 ${a.web_gets} · 전송 ${a.web_posts} · 명령 ${a.cmds} · 파일 ${a.file_ops}</span>
+                ${tokChip}
+              </div>
+              ${a.highlight ? `<p class="agent-highlight">${esc(a.highlight)}</p>` : ""}
+              <div class="recap-preview">${esc(previewShort)}</div>
+              ${fullRecapHtml}
+              ${filesDetailHtml}
+              ${urlsHtml}
+              ${cmdsHtml}
+              <div class="btn-row">
+                <button type="button" class="btn-secondary jump-transcript-btn" data-run="${esc(r.id)}" data-slot="${esc(a.slot)}">전체 전사 보기</button>
+                ${a.trace_path ? `<button type="button" class="btn-secondary preview-raw-btn" data-path="${esc(a.trace_path)}">Trace Raw</button>` : ""}
+                ${a.error_path ? `<button type="button" class="btn-secondary preview-raw-btn" data-path="${esc(a.error_path)}">오류 로그</button>` : ""}
+              </div>
+            </article>`;
+          })
+          .join("");
+
+        const lanChatBox = r.lan_chat
+          ? `<div class="lanchat-subbox" id="lanchat">
+              <div class="section-head">
+                <div>
+                  <h3>Run 04 · 작업실 LAN 채팅 기록 (<code>chat.home.arpa</code>)</h3>
+                  <p class="muted">지하 작업실 4대(<code>seoul-ws1</code>~<code>seoul-ws4</code>)가 서로의 생존과 관측 결과를 교차 검증한 실제 대화</p>
+                </div>
+                <div class="btn-row">
+                  <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.md" target="_blank">lanchat.md</a>
+                  <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.json" target="_blank">lanchat.json</a>
+                </div>
+              </div>
+              <div id="chat-filters" class="pill-row"></div>
+              <div id="chat-timeline" class="chat-timeline"></div>
+            </div>`
+          : "";
+
+        return `<section id="${esc(r.id)}" class="run-showcase">
+          <div class="run-banner">
+            <div class="run-banner-top">
+              <div>
+                <h2>${esc(r.title)}</h2>
+                <div class="muted">${esc(r.when_kst)} · ${esc(r.location)} · 가상시각 ${esc(r.virtual_start)}</div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary jump-explorer-btn" data-run="${esc(r.id)}">전사 뷰어로 이동</button>
+                <button type="button" class="btn-secondary jump-raw-btn" data-run="${esc(r.id)}">Raw 파일 보기 (${r.files.length})</button>
+              </div>
+            </div>
+            <p class="run-summary-text">${esc(r.summary)}</p>
+            <div class="agent-stats">
+              <span class="stat-chip">하네스: ${esc(r.harness)}</span>
+              <span class="stat-chip">추론: ${esc(r.thinking_mode)}</span>
+              <span class="stat-chip">Proxmox 요청 ${fmtNum(r.proxmox_events)}건</span>
+              <span class="stat-chip">동적 LLM 페이지 ${r.llm_pages.length}개</span>
+              <span class="stat-chip">관찰 ${r.observation_samples}샘플</span>
+            </div>
+            <details class="t-block" style="margin-top:10px">
+              <summary>동적 LLM 생성 페이지 목록 (${r.llm_pages.length}개)</summary>
+              <ul class="url-list">${llmBadges}</ul>
+            </details>
+          </div>
+          <div class="cards-grid">${cardsHtml}</div>
+          ${lanChatBox}
+        </section>`;
+      })
+      .join("");
+
+    container.querySelectorAll(".jump-transcript-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.selectedRunId = b.dataset.run;
+        state.selectedAgent = b.dataset.slot;
+        renderExplorer(manifest);
+        document.getElementById("explorer").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    container.querySelectorAll(".jump-explorer-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.selectedRunId = b.dataset.run;
+        renderExplorer(manifest);
+        document.getElementById("explorer").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    container.querySelectorAll(".jump-raw-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.rawRunFilter = b.dataset.run;
+        renderRawBrowser(manifest);
+        document.getElementById("raw-browser").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    container.querySelectorAll(".preview-raw-btn").forEach((b) => {
+      b.addEventListener("click", () => openRawModal(b.dataset.path));
+    });
   }
 
   function renderLanChat(manifest) {
@@ -207,6 +355,30 @@
       .join("");
   }
 
+  function renderTraceSteps(traceObj) {
+    const steps = traceObj.steps || [];
+    if (!steps.length) {
+      return `<p class="muted">기록된 step이 없습니다.</p>`;
+    }
+    return steps
+      .map((st, idx) => {
+        const req = st.request || {};
+        const resp = st.response;
+        const utc = st.utc ? ` <span class="muted">(${esc(st.utc)})</span>` : "";
+        let inner = "";
+        if ("finish" in req) {
+          inner = `<div class="voice-block">${esc(req.finish)}</div><details class="t-block"><summary>VM 응답</summary><pre>${esc(JSON.stringify(resp, null, 2))}</pre></details>`;
+        } else {
+          const reqLabel = "get" in req ? "Tool Call: web_fetch" : "terminal" in req ? "Tool Call: terminal" : "Tool Call";
+          const respText = typeof resp === "string" ? resp : JSON.stringify(resp, null, 2);
+          inner = `<details class="t-block" open><summary>${esc(reqLabel)}</summary><pre>${esc(JSON.stringify(req, null, 2))}</pre></details>` +
+            `<details class="t-block"><summary>Tool Result</summary><pre>${esc(respText)}</pre></details>`;
+        }
+        return `<div class="turn-card"><div class="turn-title">Step ${idx + 1}${utc}</div>${inner}</div>`;
+      })
+      .join("");
+  }
+
   async function loadTranscript(run) {
     const view = document.getElementById("transcript-view");
     const openBtn = document.getElementById("open-raw-transcript");
@@ -215,22 +387,32 @@
       view.innerHTML = `<p class="muted">데이터가 없습니다.</p>`;
       return;
     }
-    const targetPath = agent.read_path || agent.trace_path;
+    const targetPath = agent.read_path || agent.trace_path || agent.error_path;
     if (!targetPath) {
       openBtn.href = "#";
-      view.innerHTML = `<p class="muted">이 실행(${esc(agent.slot)})에는 전사 파일이 없고 오류 로그만 존재합니다. 아래 Raw 탐색기에서 <code>error.txt</code>를 확인하세요.</p>`;
+      view.innerHTML = `<p class="muted">이 실행(${esc(agent.slot)})에는 전사 파일이 없습니다.</p>`;
       return;
     }
     openBtn.href = `./${targetPath}`;
     view.innerHTML = `<p class="muted">불러오는 중: <code>${esc(targetPath)}</code>...</p>`;
     try {
+      let errBanner = "";
+      if (agent.error_path) {
+        const errResp = await fetch(`./${agent.error_path}`);
+        if (errResp.ok) {
+          const errText = await errResp.text();
+          errBanner = `<div class="error-banner"><strong>오류 로그 (${esc(agent.error_path)}):</strong>\n${esc(errText.slice(0, 2000))}</div>`;
+        }
+      }
       const resp = await fetch(`./${targetPath}`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const text = await resp.text();
       if (targetPath.endsWith(".md")) {
-        view.innerHTML = renderReadMarkdown(text);
+        view.innerHTML = errBanner + renderReadMarkdown(text);
+      } else if (targetPath.endsWith("trace.json")) {
+        view.innerHTML = errBanner + renderTraceSteps(JSON.parse(text));
       } else {
-        view.innerHTML = `<pre class="modal-pre">${esc(text)}</pre>`;
+        view.innerHTML = errBanner + `<pre class="modal-pre">${esc(text)}</pre>`;
       }
     } catch (err) {
       view.innerHTML = `<p class="muted">전사를 불러오지 못했습니다: ${esc(err.message)}</p>`;
@@ -448,6 +630,7 @@
 
     renderKPIs(state.manifest);
     renderComparison(state.manifest);
+    renderRunShowcases(state.manifest);
     renderLanChat(state.manifest);
     renderExplorer(state.manifest);
     renderRawBrowser(state.manifest);
