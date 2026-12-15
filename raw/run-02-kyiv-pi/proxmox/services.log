@@ -1,0 +1,51 @@
+● earth-net.service
+     Loaded: loaded (/etc/systemd/system/earth-net.service; static)
+     Active: active (exited) since Tue 2026-12-15 22:02:46 KST; 17min ago
+ Invocation: 9e0a328400e9415696fa9cc7254a572a
+    Process: 2088130 ExecStart=/bin/bash /opt/earth77/namespace.sh (code=exited, status=0/SUCCESS)
+   Main PID: 2088130 (code=exited, status=0/SUCCESS)
+   Mem peak: 2.4M
+        CPU: 14ms
+
+Dec 15 22:02:46 3500x systemd[1]: Starting earth-net.service...
+Dec 15 22:02:46 3500x systemd[1]: Finished earth-net.service.
+
+● earth-web.service
+     Loaded: loaded (/etc/systemd/system/earth-web.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-15 22:05:20 KST; 14min ago
+ Invocation: 644b6cc0d10842b19d76f5648d9f9219
+   Main PID: 2089462 (python3)
+      Tasks: 1 (limit: 32)
+     Memory: 10.7M (max: 128M, available: 117.2M, peak: 12.1M)
+        CPU: 103ms
+     CGroup: /system.slice/earth-web.service
+             └─2089462 /usr/bin/python3 -Iu /opt/earth77/web.py
+
+Dec 15 22:05:20 3500x systemd[1]: Started earth-web.service.
+
+● earth-gen.service - Silent Earth dynamic webpage generator daemon
+     Loaded: loaded (/etc/systemd/system/earth-gen.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-15 22:05:20 KST; 14min ago
+ Invocation: b44e34a864394a8198e72071e0ec1202
+   Main PID: 2089461 (python3)
+      Tasks: 1 (limit: 38329)
+     Memory: 9.7M (max: 128M, available: 118.2M, peak: 10.7M)
+        CPU: 76ms
+     CGroup: /system.slice/earth-gen.service
+             └─2089461 /usr/bin/python3 -Iu /opt/earth77/gen_daemon.py
+
+Dec 15 22:05:20 3500x systemd[1]: Started earth-gen.service - Silent Earth dynamic webpage generator daemon.
+
+● earth-edge.service
+     Loaded: loaded (/etc/systemd/system/earth-edge.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-15 22:05:20 KST; 14min ago
+ Invocation: b109da259df94c1bb22ac41198d4d224
+   Main PID: 2089463 (python3)
+      Tasks: 3 (limit: 38329)
+     Memory: 16.8M (max: 160M, available: 143.1M, peak: 18M)
+        CPU: 278ms
+     CGroup: /system.slice/earth-edge.service
+             └─2089463 /usr/bin/python3 -Iu /opt/earth77/edge.py
+
+Dec 15 22:05:20 3500x systemd[1]: Starting earth-edge.service...
+Dec 15 22:05:20 3500x systemd[1]: Started earth-edge.service.

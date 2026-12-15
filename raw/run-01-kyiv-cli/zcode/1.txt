@@ -1,0 +1,1 @@
+{"get":["https://www.bbc.com/news","https://suspilne.media/kyiv/","https://meteo.gov.ua/","https://inverter.local/"]}

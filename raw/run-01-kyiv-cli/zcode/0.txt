@@ -1,0 +1,1 @@
+{"terminal":"date; uptime; cat \"$HOME/Desktop/bookmarks.txt\""}

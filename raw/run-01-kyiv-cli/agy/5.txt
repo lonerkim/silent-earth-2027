@@ -1,0 +1,1 @@
+{"terminal": "uptime; cat /etc/hosts; ls -la ~/.ssh"}

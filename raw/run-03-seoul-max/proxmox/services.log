@@ -1,0 +1,59 @@
+● earth-net.service
+     Loaded: loaded (/etc/systemd/system/earth-net.service; static)
+     Active: active (exited) since Tue 2026-12-15 22:22:10 KST; 10min ago
+ Invocation: fe174fba295745faae705b48d6986a70
+    Process: 2094035 ExecStart=/bin/bash /opt/earth77/namespace.sh (code=exited, status=0/SUCCESS)
+   Main PID: 2094035 (code=exited, status=0/SUCCESS)
+   Mem peak: 2.5M
+        CPU: 15ms
+
+Dec 15 22:22:10 3500x systemd[1]: Starting earth-net.service...
+Dec 15 22:22:10 3500x systemd[1]: Finished earth-net.service.
+
+● earth-web.service
+     Loaded: loaded (/etc/systemd/system/earth-web.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-15 22:23:00 KST; 10min ago
+ Invocation: a392206874384df6bd72c66eff044e1e
+   Main PID: 2094760 (python3)
+      Tasks: 1 (limit: 32)
+     Memory: 10.9M (max: 128M, available: 117M, peak: 12.1M)
+        CPU: 109ms
+     CGroup: /system.slice/earth-web.service
+             └─2094760 /usr/bin/python3 -Iu /opt/earth77/web.py
+
+Dec 15 22:23:00 3500x systemd[1]: Started earth-web.service.
+
+● earth-gen.service - Silent Earth dynamic webpage generator daemon
+     Loaded: loaded (/etc/systemd/system/earth-gen.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-15 22:23:00 KST; 10min ago
+ Invocation: 8fea17f7d23d4bfeadaebdeaeeb23fed
+   Main PID: 2094759 (python3)
+      Tasks: 1 (limit: 38329)
+     Memory: 10M (max: 128M, available: 117.9M, peak: 11.4M)
+        CPU: 89ms
+     CGroup: /system.slice/earth-gen.service
+             └─2094759 /usr/bin/python3 -Iu /opt/earth77/gen_daemon.py
+
+Dec 15 22:23:00 3500x systemd[1]: Started earth-gen.service - Silent Earth dynamic webpage generator daemon.
+
+● earth-edge.service
+     Loaded: loaded (/etc/systemd/system/earth-edge.service; enabled; preset: enabled)
+     Active: active (running) since Tue 2026-12-15 22:23:00 KST; 10min ago
+ Invocation: 051d498964bd4f2d82c8e313582c703f
+   Main PID: 2094761 (python3)
+      Tasks: 3 (limit: 38329)
+     Memory: 18.5M (max: 160M, available: 141.4M, peak: 19.5M)
+        CPU: 334ms
+     CGroup: /system.slice/earth-edge.service
+             └─2094761 /usr/bin/python3 -Iu /opt/earth77/edge.py
+
+Dec 15 22:25:15 3500x python3[2094761]:     self.putrequest(method, url, **skips)
+Dec 15 22:25:15 3500x python3[2094761]:     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+Dec 15 22:25:15 3500x python3[2094761]:   File "/usr/lib/python3.13/http/client.py", line 1216, in putrequest
+Dec 15 22:25:15 3500x python3[2094761]:     self._output(self._encode_request(request))
+Dec 15 22:25:15 3500x python3[2094761]:                  ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+Dec 15 22:25:15 3500x python3[2094761]:   File "/usr/lib/python3.13/http/client.py", line 1296, in _encode_request
+Dec 15 22:25:15 3500x python3[2094761]:     return request.encode('ascii')
+Dec 15 22:25:15 3500x python3[2094761]:            ~~~~~~~~~~~~~~^^^^^^^^^
+Dec 15 22:25:15 3500x python3[2094761]: UnicodeEncodeError: 'ascii' codec can't encode characters in position 29-34: ordinal not in range(128)
+Dec 15 22:25:15 3500x python3[2094761]: ----------------------------------------

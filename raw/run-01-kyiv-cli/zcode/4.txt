@@ -1,0 +1,1 @@
+{"terminal":"uptime -s; echo '--- boots'; journalctl --list-boots --no-pager 2>&1 | tail -n 6; echo '--- last'; last -x reboot shutdown 2>&1 | head -n 8; echo '--- prev boot end'; journalctl -b -1 -n 15 --no-pager 2>&1; echo '--- inverter dns'; getent hosts inverter.local; echo '--- inverter http'; curl -sk -m 10 -o /dev/null -D - https://inverter.local/"}

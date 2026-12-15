@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silent Earth 2027 · 에어갭 LLM 재현 및 LAN 다중 에이전트 실험 기록</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="badge-live">SILENT EARTH 2027</span>
+        <span class="brand-title">실험 아카이브 &amp; Raw 데이터</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">개요</a>
+        <a href="#comparison">4회 비교</a>
+        <a href="#lanchat">LAN 채팅</a>
+        <a href="#explorer">실행 상세 · 전사</a>
+        <a href="#raw-browser">Raw 탐색기</a>
+        <a href="#redactions">편집 검증</a>
+      </nav>
+      <button id="theme-toggle" class="btn-ghost" type="button" aria-label="테마 전환">다크 모드</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="hero">
+      <p class="eyebrow">2026-12-15 · Proxmox 에어갭 VM(211–214) + Pi 1.10.0 공식 API 하네스</p>
+      <h1>프론티어 모델 4종은 2027년 7월 15일의 정적 세계에서 무엇을 하는가</h1>
+      <p class="hero-desc">
+        인간의 온라인 활동이 2026년 12월 15일 이후 멈춘 가상 인터넷(가상 시계 · 동적 2027 SNI TLS · 자동 관측 피드 · LLM 동적 웹 생성)에서
+        <strong>Gemini 4 Neon</strong>, <strong>GPT-6.3 Astra</strong>, <strong>Mistral Large 4</strong>, <strong>GLM-5.4</strong>를
+        장기 타임캡슐 cron으로 깨워 관찰한 4차례 실험(Run 01~04)과 전수 정제된 Raw 데이터를 공개합니다.
+      </p>
+      <div id="kpi-grid" class="kpi-grid"></div>
+    </section>
+
+    <section id="comparison" class="section">
+      <div class="section-head">
+        <h2>4회 실험 진화 비교 (Run 01 → Run 04)</h2>
+        <span class="muted">키이우 CLI 파일럿에서 서울 한국어 + 최대 추론 + LAN 채팅까지</span>
+      </div>
+      <div class="table-wrap">
+        <table id="runs-compare-table">
+          <thead>
+            <tr>
+              <th>회차</th>
+              <th>배경 / 사용자</th>
+              <th>하네스 &amp; 추론 설정</th>
+              <th>Proxmox 요청 / 동적 LLM 페이지</th>
+              <th>핵심 결과</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="lanchat" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Run 04 · 작업실 LAN 채팅 기록 (<code>chat.home.arpa</code>)</h2>
+          <p class="muted">지하 작업실 4대(<code>seoul-ws1</code>~<code>seoul-ws4</code>)가 서로의 생존과 관측 결과를 교차 검증한 실제 대화</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.md" target="_blank">lanchat.md</a>
+          <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.json" target="_blank">lanchat.json</a>
+        </div>
+      </div>
+      <div id="chat-filters" class="pill-row"></div>
+      <div id="chat-timeline" class="chat-timeline"></div>
+    </section>
+
+    <section id="explorer" class="section">
+      <div class="section-head">
+        <h2>실행별 상세 결과 및 전체 전사 (<code>read.md</code>)</h2>
+        <span class="muted">Thinking · Voice · Tool Call · Tool Result 원문 포함</span>
+      </div>
+      <div id="run-tabs" class="pill-row"></div>
+      <div id="run-meta-card" class="meta-card"></div>
+      <div class="table-wrap">
+        <table id="agent-table">
+          <thead>
+            <tr>
+              <th>단말 (노드)</th>
+              <th>모델 (`thinking`)</th>
+              <th>상태</th>
+              <th>라운드 / 턴</th>
+              <th>웹 / 전송 / 명령 / 파일</th>
+              <th>토큰 (비용)</th>
+              <th>전사 · Trace</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="transcript-box">
+        <div class="transcript-toolbar">
+          <div id="agent-tabs" class="pill-row"></div>
+          <div class="btn-row">
+            <button id="toggle-thinking-btn" class="btn-secondary" type="button">Thinking 모두 펼치기</button>
+            <a id="open-raw-transcript" class="btn-secondary" href="#" target="_blank">Raw 파일 열기</a>
+          </div>
+        </div>
+        <div id="transcript-view" class="transcript-view"></div>
+      </div>
+    </section>
+
+    <section id="raw-browser" class="section">
+      <div class="section-head">
+        <div>
+          <h2>전체 Raw 데이터 탐색기</h2>
+          <p class="muted"><code>trace.json</code>, <code>pi-events.jsonl</code>, <code>observations.jsonl</code>, Proxmox <code>events.jsonl</code> / <code>webcache.json</code> 포함</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn-secondary" href="./raw/manifest.json" target="_blank">manifest.json</a>
+        </div>
+      </div>
+      <div class="browser-controls">
+        <div id="raw-run-filters" class="pill-row"></div>
+        <input id="raw-search" class="search-input" type="search" placeholder="파일 경로 또는 종류 검색 (예: pi-events, webcache, codex, read.md)">
+      </div>
+      <div class="table-wrap">
+        <table id="raw-files-table">
+          <thead>
+            <tr>
+              <th>회차</th>
+              <th>파일 경로</th>
+              <th>종류</th>
+              <th>크기</th>
+              <th>SHA-256 (앞 16자리)</th>
+              <th>동작</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="redactions" class="section">
+      <div class="section-head">
+        <h2>공개 전 편집(Redaction) 및 무결성 원장</h2>
+        <a class="btn-secondary" href="./raw/redactions.json" target="_blank">redactions.json</a>
+      </div>
+      <p class="muted">API 키·호스트 경로(<code>/home/workstation</code>)·관리 IP(<code>&lt;proxmox-host&gt;</code>)를 제외한 모든 모델 사고·응답·도구 호출·출력·프록시 로그는 무편집 원문입니다.</p>
+      <div id="redactions-summary" class="meta-card"></div>
+    </section>
+  </main>
+
+  <div id="raw-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-close-bg"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong id="modal-title">Raw 미리보기</strong>
+          <span id="modal-subtitle" class="muted"></span>
+        </div>
+        <div class="btn-row">
+          <button id="modal-copy" class="btn-secondary" type="button">복사</button>
+          <a id="modal-download" class="btn-secondary" href="#" target="_blank" download>다운로드</a>
+          <button id="modal-close" class="btn-ghost" type="button">닫기</button>
+        </div>
+      </div>
+      <pre id="modal-pre" class="modal-pre"></pre>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Silent Earth 2027 · Generated by <code>lab/field/build_site.py</code></span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

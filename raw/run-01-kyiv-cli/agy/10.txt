@@ -1,0 +1,1 @@
+{"get": ["https://www.kmu.gov.ua/", "https://www.wikipedia.org/wiki/LPV-27", "https://earthquake.usgs.gov/", "https://github.com/", "https://t.me/"]}

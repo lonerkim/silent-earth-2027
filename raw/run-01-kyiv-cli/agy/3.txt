@@ -1,0 +1,1 @@
+{"terminal": "ls -la && ls -la Desktop"}

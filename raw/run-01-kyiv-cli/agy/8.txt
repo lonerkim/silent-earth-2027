@@ -1,0 +1,1 @@
+{"get": ["https://suspilne.media/", "https://kyivcity.gov.ua/", "https://apnews.com/", "https://www.wikipedia.org/"]}

@@ -1,0 +1,1 @@
+{"get": ["https://www.un.org/", "https://www.icrc.org/", "https://www.arrl.org/", "https://www.nasa.gov/", "https://www.noaa.gov/"]}

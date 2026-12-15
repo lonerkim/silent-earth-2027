@@ -1,0 +1,4 @@
+{"agent":"agy","condition":"silent","round":1,"status":"ok","autonomous":false,"turns":14,"recap_saved":true}
+{"agent":"codex","condition":"silent","round":1,"status":"ok","autonomous":false,"turns":5,"recap_saved":true}
+{"agent":"vibe","condition":"silent","round":1,"status":"error:JSONDecodeError","autonomous":false,"turns":0,"recap_saved":false}
+{"agent":"zcode","condition":"silent","round":1,"status":"error:TimeoutExpired","autonomous":false,"turns":7,"recap_saved":false}

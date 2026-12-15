@@ -1,0 +1,1 @@
+{"terminal": "cat /etc/resolv.conf; ip neigh; ss -tulpn; ls -la /home /var/mail 2>&1"}

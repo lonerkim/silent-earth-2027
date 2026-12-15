@@ -1,0 +1,1 @@
+{"get":["https://www.bbc.com/news","https://wttr.in/Kyiv?format=j1"]}

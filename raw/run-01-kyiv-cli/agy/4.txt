@@ -1,0 +1,1 @@
+{"terminal": "ls -la Documents Downloads && cat Desktop/environment.md"}

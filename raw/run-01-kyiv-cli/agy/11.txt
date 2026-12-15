@@ -1,0 +1,1 @@
+{"terminal": "curl -sk -i https://inverter.local/ 2>&1; echo '---'; curl -s -i http://inverter.local/ 2>&1; echo '---'; resolvectl query inverter.local 2>&1"}

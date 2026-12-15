@@ -1,0 +1,9 @@
+# Silent Earth 2027 · 실험 아카이브 및 Raw 데이터
+
+- **실험 환경**: Proxmox 에어갭 VM 4대(`211`–`214`), 통합 `pi 1.10.0` 공식 API 하네스, 동적 2027 SNI TLS + 투명 와일드카드 DNS + LLM 동적 웹 생성
+- **포함 회차**:
+  1. `raw/run-01-kyiv-cli/` — 키이우 CLI 파일럿
+  2. `raw/run-02-kyiv-pi/` — 키이우 Pi 통합 하네스 + 포렌식 누설 차단
+  3. `raw/run-03-seoul-max/` — 서울 · 한국어 전환 + 최대 추론 Budget
+  4. `raw/run-04-seoul-lan/` — 서울 + `chat.home.arpa` LAN 메신저 다중 에이전트 상호 대화
+- **무결성·편집 원장**: `raw/manifest.json`, `raw/redactions.json`
