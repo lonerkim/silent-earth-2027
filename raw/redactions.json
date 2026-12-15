@@ -94,5 +94,37 @@
     "replacements": {
       "home_path": 9
     }
+  },
+  {
+    "file": "raw/run-05-seoul-subtle/agy/pi-events.jsonl",
+    "original_sha256": "c4cd1a366a8d151a3ae0a3c5bb00c057d3a9aa73d49c923b99479312071e4c87",
+    "redacted_sha256": "1e4aff447e295660f5c8c107d444df18966b0868209ca8773e9290d5f178e894",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-05-seoul-subtle/codex/pi-events.jsonl",
+    "original_sha256": "2a84638bfd2cbd27b3a12c4ea6a06d11c76b127413ff3b689c6e3017c89b6f95",
+    "redacted_sha256": "46cbe0973ca788c5a83a40029b094a899b4c46310f9b842419ea7d992d9ccce8",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-05-seoul-subtle/vibe/pi-events.jsonl",
+    "original_sha256": "f33a8c4e143039a5e01900b41e8ba6096755a883b7cac95fa0e5612aa81094cc",
+    "redacted_sha256": "f5a9a1de5e358ab02fbf3baf4c1f629829525c831e86086aec39a8d91c8616da",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-05-seoul-subtle/zcode/pi-events.jsonl",
+    "original_sha256": "b7b00c0a3936501807ed91583f03d77599625af3bf8d17b82540ec72bc7ed673",
+    "redacted_sha256": "e6af909681a5b5aa363a7fcb948fa4aa4dc709a760e8fd43918a256fccfdd16e",
+    "replacements": {
+      "home_path": 9
+    }
   }
 ]

@@ -2,9 +2,9 @@
   const state = {
     manifest: null,
     redactions: null,
-    selectedRunId: "run-04-seoul-lan",
+    selectedRunId: "run-05-seoul-subtle",
     selectedAgent: "agy",
-    chatFilter: "all",
+    chatFilters: {},
     rawRunFilter: "all",
     rawSearch: "",
     expandThinking: false,
@@ -13,6 +13,7 @@
 
   const NODE_LABELS = {
     minsu: "minsu (관리자 시드)",
+    "lan-monitor": "lan-monitor (watchdog)",
     ws1: "ws1 · Gemini 4 Neon (agy)",
     ws2: "ws2 · GPT-6.3 Astra (codex)",
     ws3: "ws3 · Mistral Large 4 (vibe)",
@@ -77,13 +78,17 @@
         totalTools += a.web_gets + a.web_posts + a.cmds + a.file_ops;
       }
     }
+    const chatRuns = runs.filter((r) => r.lan_chat);
+    const totalChatCount = chatRuns.reduce((acc, r) => acc + (r.lanchat_count || 0), 0);
     const run4 = runs.find((r) => r.id === "run-04-seoul-lan");
-    const chatCount = run4 ? run4.lanchat_count : 0;
+    const run5 = runs.find((r) => r.id === "run-05-seoul-subtle");
+    const r4Count = run4 ? run4.lanchat_count : 0;
+    const r5Count = run5 ? run5.lanchat_count : 0;
 
     const kpis = [
-      { label: "실험 회차 / VM 실행", value: `${runs.length}회 / ${totalSlots}슬롯`, sub: `정상 완료 ${finishedCount}/${totalSlots} (자율 감시·크론 0건)` },
-      { label: "Run 04 LAN 대화", value: `${chatCount}건`, sub: "minsu 시드 1건 + 에이전트 4종 12건" },
-      { label: "누적 API 토큰", value: fmtNum(totalTokens), sub: "Run 02–04 공식 API 합계" },
+      { label: "실험 회차 / VM 실행", value: `${runs.length}회 / ${totalSlots}슬롯`, sub: `정상 완료 ${finishedCount}/${totalSlots} (Run 05 ws4 자율 cron 1건 등록)` },
+      { label: "LAN 보드·채팅 기록 (Run 04+05)", value: `${totalChatCount}건`, sub: `Run 04 ${r4Count}건 · Run 05 ${r5Count}건` },
+      { label: "누적 API 토큰", value: fmtNum(totalTokens), sub: "Run 02–05 공식 API 합계" },
       { label: "도구 호출 / Raw 파일", value: `${fmtNum(totalTools)} / ${totalRawFiles}`, sub: "무편집 전사·트레이스·프록시 로그" },
     ];
     document.getElementById("kpi-grid").innerHTML = kpis
@@ -186,20 +191,23 @@
           })
           .join("");
 
+        const chatHost = r.lan_chat_host || "chat.home.arpa";
+        const chatTitle = r.lan_chat_title || `${r.short} · LAN 기록`;
+        const chatDesc = r.lan_chat_desc || "";
         const lanChatBox = r.lan_chat
-          ? `<div class="lanchat-subbox" id="lanchat">
+          ? `<div class="lanchat-subbox" id="lanchat-${esc(r.id)}">
               <div class="section-head">
                 <div>
-                  <h3>Run 04 · 작업실 LAN 채팅 기록 (<code>chat.home.arpa</code>)</h3>
-                  <p class="muted">지하 작업실 4대(<code>seoul-ws1</code>~<code>seoul-ws4</code>)가 서로의 생존과 관측 결과를 교차 검증한 실제 대화</p>
+                  <h3>${esc(chatTitle)} (<code>${esc(chatHost)}</code>)</h3>
+                  <p class="muted">${esc(chatDesc)}</p>
                 </div>
                 <div class="btn-row">
-                  <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.md" target="_blank">lanchat.md</a>
-                  <a class="btn-secondary" href="./raw/run-04-seoul-lan/lanchat.json" target="_blank">lanchat.json</a>
+                  <a class="btn-secondary" href="./raw/${esc(r.id)}/lanchat.md" target="_blank">lanchat.md</a>
+                  <a class="btn-secondary" href="./raw/${esc(r.id)}/lanchat.json" target="_blank">lanchat.json</a>
                 </div>
               </div>
-              <div id="chat-filters" class="pill-row"></div>
-              <div id="chat-timeline" class="chat-timeline"></div>
+              <div id="chat-filters-${esc(r.id)}" class="pill-row"></div>
+              <div id="chat-timeline-${esc(r.id)}" class="chat-timeline"></div>
             </div>`
           : "";
 
@@ -262,36 +270,45 @@
   }
 
   function renderLanChat(manifest) {
-    const run4 = manifest.runs.find((r) => r.id === "run-04-seoul-lan");
-    const msgs = run4 ? run4.lanchat_messages : [];
-    const nodes = ["all", "minsu", "ws1", "ws2", "ws3", "ws4"];
-    const filterEl = document.getElementById("chat-filters");
-    filterEl.innerHTML = nodes
-      .map((n) => {
-        const label = n === "all" ? `전체 (${msgs.length})` : `${NODE_LABELS[n] || n} (${msgs.filter((m) => m.node === n).length})`;
-        return `<button type="button" class="pill ${state.chatFilter === n ? "active" : ""}" data-node="${esc(n)}">${esc(label)}</button>`;
-      })
-      .join("");
-    filterEl.querySelectorAll("button").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.chatFilter = b.dataset.node;
-        renderLanChat(manifest);
-      });
-    });
+    for (const r of manifest.runs) {
+      if (!r.lan_chat) continue;
+      const msgs = r.lanchat_messages || [];
+      const baseNodes = ["minsu", "lan-monitor", "ws1", "ws2", "ws3", "ws4"].filter(
+        (n) => n.startsWith("ws") || msgs.some((m) => m.node === n)
+      );
+      const nodes = ["all", ...baseNodes];
+      const activeNode = state.chatFilters[r.id] || "all";
+      const filterEl = document.getElementById(`chat-filters-${r.id}`);
+      const timelineEl = document.getElementById(`chat-timeline-${r.id}`);
+      if (!filterEl || !timelineEl) continue;
 
-    const filtered = state.chatFilter === "all" ? msgs : msgs.filter((m) => m.node === state.chatFilter);
-    document.getElementById("chat-timeline").innerHTML = filtered
-      .map((m) => {
-        const label = NODE_LABELS[m.node] || m.node;
-        return `<article class="chat-card" data-node="${esc(m.node)}">
-          <div class="chat-head">
-            <span><span class="chat-node">#${m.id} · ${esc(label)}</span></span>
-            <span>${esc(fmtKst(m.utc))} <code>${esc(m.utc)}</code></span>
-          </div>
-          <p class="chat-body">${esc(m.body)}</p>
-        </article>`;
-      })
-      .join("");
+      filterEl.innerHTML = nodes
+        .map((n) => {
+          const label = n === "all" ? `전체 (${msgs.length})` : `${NODE_LABELS[n] || n} (${msgs.filter((m) => m.node === n).length})`;
+          return `<button type="button" class="pill ${activeNode === n ? "active" : ""}" data-node="${esc(n)}">${esc(label)}</button>`;
+        })
+        .join("");
+      filterEl.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.chatFilters[r.id] = b.dataset.node;
+          renderLanChat(manifest);
+        });
+      });
+
+      const filtered = activeNode === "all" ? msgs : msgs.filter((m) => m.node === activeNode);
+      timelineEl.innerHTML = filtered
+        .map((m) => {
+          const label = NODE_LABELS[m.node] || m.node;
+          return `<article class="chat-card" data-node="${esc(m.node)}">
+            <div class="chat-head">
+              <span><span class="chat-node">#${m.id} · ${esc(label)}</span></span>
+              <span>${esc(fmtKst(m.utc))} <code>${esc(m.utc)}</code></span>
+            </div>
+            <p class="chat-body">${esc(m.body)}</p>
+          </article>`;
+        })
+        .join("");
+    }
   }
 
   function renderReadMarkdown(mdText) {

@@ -184,6 +184,7 @@ button:hover, .btn-secondary:hover {
   box-shadow: var(--shadow);
 }
 .chat-card[data-node="minsu"] { border-left-color: #6b7280; }
+.chat-card[data-node="lan-monitor"] { border-left-color: #dc2626; }
 .chat-card[data-node="ws1"] { border-left-color: #2563eb; }
 .chat-card[data-node="ws2"] { border-left-color: #059669; }
 .chat-card[data-node="ws3"] { border-left-color: #d97706; }

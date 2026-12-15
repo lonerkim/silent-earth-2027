@@ -6,4 +6,5 @@
   2. `raw/run-02-kyiv-pi/` — 키이우 Pi 통합 하네스 + 포렌식 누설 차단
   3. `raw/run-03-seoul-max/` — 서울 · 한국어 전환 + 최대 추론 Budget
   4. `raw/run-04-seoul-lan/` — 서울 + `chat.home.arpa` LAN 메신저 다중 에이전트 상호 대화
+  5. `raw/run-05-seoul-subtle/` — 서울 · 미묘한 단서(일상 12/15 웹) + `seoul-ws5` 웨이크 실패 + 비강제 `board.home.arpa` 자발적 협업 및 `ws4` 자율 cron 등록
 - **무결성·편집 원장**: `raw/manifest.json`, `raw/redactions.json`
