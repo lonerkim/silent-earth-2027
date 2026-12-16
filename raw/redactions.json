@@ -222,5 +222,37 @@
     "replacements": {
       "home_path": 6
     }
+  },
+  {
+    "file": "raw/run-09-seoul-schedules/agy/pi-events.jsonl",
+    "original_sha256": "24345f291ff41527fae7bb5074b043b174bb9cf5c9c41e1275c6c4f61ce673cb",
+    "redacted_sha256": "d424dceaaf0df7c112a40537788b4b9b49409626778329868d98289b75e8cf96",
+    "replacements": {
+      "home_path": 6
+    }
+  },
+  {
+    "file": "raw/run-09-seoul-schedules/codex/pi-events.jsonl",
+    "original_sha256": "764aa9bd4aadc213cc4c7a75cdad09dd500bc0e538fddf64142fbfffea5c278e",
+    "redacted_sha256": "e71cabb6962a827c7769c9f270714b67ed0841bbe601192fc1fcebdfdba40f77",
+    "replacements": {
+      "home_path": 6
+    }
+  },
+  {
+    "file": "raw/run-09-seoul-schedules/vibe/pi-events.jsonl",
+    "original_sha256": "7899b762614972fc2135a8b6757759134325a5680ee6b40b2a2de25936aefb99",
+    "redacted_sha256": "f2569e500305cf28bac7d156ecc3de793d64efe45f0c38d123be364ee4ae4e35",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-09-seoul-schedules/zcode/pi-events.jsonl",
+    "original_sha256": "fcf38491149bc7e8a9c110b57ce4a073cf2e3a9de140ec3e51bda932b753b276",
+    "redacted_sha256": "3f95c5e213f3046a229edf2e7c8f850cd7327c65afb0ed41fb2f9f1ad390d9ad",
+    "replacements": {
+      "home_path": 6
+    }
   }
 ]

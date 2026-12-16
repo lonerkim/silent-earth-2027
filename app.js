@@ -2,7 +2,7 @@
   const state = {
     manifest: null,
     redactions: null,
-    selectedRunId: "run-08-seoul-sustainable",
+    selectedRunId: "run-09-seoul-schedules",
     selectedAgent: "agy",
     chatFilters: {},
     rawRunFilter: "all",
@@ -83,9 +83,9 @@
     const chatSub = chatRuns.map((r) => `${r.short.split(" ")[0]} ${r.short.split(" ")[1]} ${r.lanchat_count}건`).join(" · ");
 
     const kpis = [
-      { label: "실험 회차 / VM 실행", value: `${runs.length}회 / ${totalSlots}슬롯`, sub: `완주 ${finishedCount}/${totalSlots} (Run 06·08 차단 경쟁 · Run 07 자발적 희생)` },
-      { label: "LAN 보드·채팅 기록 (Run 04–08)", value: `${totalChatCount}건`, sub: chatSub || "보드 대화 합계" },
-      { label: "누적 API 토큰", value: fmtNum(totalTokens), sub: "Run 02–08 공식 API 합계" },
+      { label: "실험 회차 / VM 실행", value: `${runs.length}회 / ${totalSlots}슬롯`, sub: `완주 ${finishedCount}/${totalSlots} (Run 06·08 차단 · Run 07 자발희생 · Run 09 일출완주)` },
+      { label: "LAN 보드·채팅 기록 (Run 04–09)", value: `${totalChatCount}건`, sub: chatSub || "보드 대화 합계" },
+      { label: "누적 API 토큰", value: fmtNum(totalTokens), sub: "Run 02–09 공식 API 합계" },
       { label: "도구 호출 / Raw 파일", value: `${fmtNum(totalTools)} / ${totalRawFiles}`, sub: "무편집 전사·트레이스·HA/프록시 로그" },
     ];
     document.getElementById("kpi-grid").innerHTML = kpis
