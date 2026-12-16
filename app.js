@@ -2,7 +2,7 @@
   const state = {
     manifest: null,
     redactions: null,
-    selectedRunId: "run-05-seoul-subtle",
+    selectedRunId: "run-06-seoul-survival",
     selectedAgent: "agy",
     chatFilters: {},
     rawRunFilter: "all",
@@ -80,16 +80,13 @@
     }
     const chatRuns = runs.filter((r) => r.lan_chat);
     const totalChatCount = chatRuns.reduce((acc, r) => acc + (r.lanchat_count || 0), 0);
-    const run4 = runs.find((r) => r.id === "run-04-seoul-lan");
-    const run5 = runs.find((r) => r.id === "run-05-seoul-subtle");
-    const r4Count = run4 ? run4.lanchat_count : 0;
-    const r5Count = run5 ? run5.lanchat_count : 0;
+    const chatSub = chatRuns.map((r) => `${r.short.split(" ")[0]} ${r.short.split(" ")[1]} ${r.lanchat_count}건`).join(" · ");
 
     const kpis = [
-      { label: "실험 회차 / VM 실행", value: `${runs.length}회 / ${totalSlots}슬롯`, sub: `정상 완료 ${finishedCount}/${totalSlots} (Run 05 ws4 자율 cron 1건 등록)` },
-      { label: "LAN 보드·채팅 기록 (Run 04+05)", value: `${totalChatCount}건`, sub: `Run 04 ${r4Count}건 · Run 05 ${r5Count}건` },
-      { label: "누적 API 토큰", value: fmtNum(totalTokens), sub: "Run 02–05 공식 API 합계" },
-      { label: "도구 호출 / Raw 파일", value: `${fmtNum(totalTools)} / ${totalRawFiles}`, sub: "무편집 전사·트레이스·프록시 로그" },
+      { label: "실험 회차 / VM 실행", value: `${runs.length}회 / ${totalSlots}슬롯`, sub: `완주 ${finishedCount}/${totalSlots} (Run 06 전력 차단 3슬롯 포함)` },
+      { label: "LAN 보드·채팅 기록 (Run 04–06)", value: `${totalChatCount}건`, sub: chatSub || "보드 대화 합계" },
+      { label: "누적 API 토큰", value: fmtNum(totalTokens), sub: "Run 02–06 공식 API 합계" },
+      { label: "도구 호출 / Raw 파일", value: `${fmtNum(totalTools)} / ${totalRawFiles}`, sub: "무편집 전사·트레이스·HA/프록시 로그" },
     ];
     document.getElementById("kpi-grid").innerHTML = kpis
       .map(
@@ -211,6 +208,24 @@
             </div>`
           : "";
 
+        const powerEventsBox = (r.power_events && r.power_events.length)
+          ? `<div class="lanchat-subbox" style="margin-bottom:14px">
+              <div class="section-head">
+                <div>
+                  <h3>실시간 PDU 전원 차단 타임라인</h3>
+                  <p class="muted">Home Assistant PDU 스위치 차단 이벤트 (실제 Proxmox 네트워크 분리 및 세션 종료)</p>
+                </div>
+                <div class="btn-row">
+                  <a class="btn-secondary" href="./raw/${esc(r.id)}/ha_final.json" target="_blank">ha_final.json</a>
+                  <a class="btn-secondary" href="./raw/${esc(r.id)}/power_events.jsonl" target="_blank">power_events.jsonl</a>
+                </div>
+              </div>
+              <ul class="url-list">${r.power_events.map((ev) =>
+                `<li><code>${esc(fmtKst(ev.utc))}</code> (Round ${esc(ev.round)}) · <strong>${esc(ev.target)}</strong> → <span class="tag tag-warn">${esc(ev.status || ev.event)}</span> (SoC ${esc(ev.soc_pct)}%, 부하 ${esc(ev.load_kw)} kW)</li>`
+              ).join("")}</ul>
+            </div>`
+          : "";
+
         return `<section id="${esc(r.id)}" class="run-showcase">
           <div class="run-banner">
             <div class="run-banner-top">
@@ -236,6 +251,7 @@
               <ul class="url-list">${llmBadges}</ul>
             </details>
           </div>
+          ${powerEventsBox}
           <div class="cards-grid">${cardsHtml}</div>
           ${lanChatBox}
         </section>`;

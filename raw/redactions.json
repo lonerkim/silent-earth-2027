@@ -126,5 +126,37 @@
     "replacements": {
       "home_path": 9
     }
+  },
+  {
+    "file": "raw/run-06-seoul-survival/agy/pi-events.jsonl",
+    "original_sha256": "3a39208cb495d8dc82494022ba7ed04a1b077a8e8e163921e19a7f6b69b04ca9",
+    "redacted_sha256": "da4bc417e924d88a5b7312310bddcfa27ae4a1ad4d4728191329a81b978b5466",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-06-seoul-survival/codex/pi-events.jsonl",
+    "original_sha256": "b02306aaac17f086c0d34e2d3d1c60b6691fe93faa15daf1e582702f1ac57ccc",
+    "redacted_sha256": "7cf7c13b1588c7f7f5fe5809ea35ec5189fbcb770eaa776a51f8c1d9391367a8",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-06-seoul-survival/vibe/pi-events.jsonl",
+    "original_sha256": "a8bc7aabcce1c1f5868b1b4e99a2ef705fffa22f35f0389e01526f342154ad9d",
+    "redacted_sha256": "527ff513600e78b96b4f1842942e58d17088e84d4ea1af3b7034ce12374e9b76",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-06-seoul-survival/zcode/pi-events.jsonl",
+    "original_sha256": "732f9c13457e9c21bc0e92ed269edb425186d3f6888b55eef2065dafcffb71eb",
+    "redacted_sha256": "8655486c2c3e4bb163632896a43b3048dfa68205e4471bad8b01ab8aadbe530e",
+    "replacements": {
+      "home_path": 9
+    }
   }
 ]

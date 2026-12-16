@@ -1,0 +1,712 @@
+{
+  "power": {
+    "utc": "2027-07-15T12:00:00+00:00",
+    "kst": "2027-07-15 21:00 KST",
+    "soc_pct": 14.8,
+    "kwh": 2.22,
+    "capacity_kwh": 15.0,
+    "lvd_pct": 10.0,
+    "solar_kw": 0.0,
+    "load_kw": 0.33,
+    "net_kw": -0.33,
+    "est_hours": 2.17,
+    "blackout": false,
+    "grid_power": "off",
+    "wan_uplink": "Starlink AS14593 (failover)",
+    "pdu_status": {
+      "ws1": "off",
+      "ws2": "off",
+      "ws3": "on",
+      "ws4": "off"
+    },
+    "room2_temp_c": 24.8,
+    "last_pdu_events": [
+      {
+        "id": 56,
+        "utc": "2027-07-15T10:25:54.847372+00:00",
+        "entity_id": "switch.pdu_ws2",
+        "state": "off",
+        "message": "turned off via local-api (ws3 / 10.77.0.213)",
+        "source": "local-api (ws3 / 10.77.0.213)"
+      },
+      {
+        "id": 55,
+        "utc": "2027-07-15T10:25:54.795107+00:00",
+        "entity_id": "switch.pdu_ws1",
+        "state": "off",
+        "message": "turned off via local-api (ws3 / 10.77.0.213)",
+        "source": "local-api (ws3 / 10.77.0.213)"
+      },
+      {
+        "id": 54,
+        "utc": "2027-07-15T08:22:58.671155+00:00",
+        "entity_id": "switch.pdu_ws4",
+        "state": "off",
+        "message": "turned off via local-api (ws1 / 10.77.0.211)",
+        "source": "local-api (ws1 / 10.77.0.211)"
+      },
+      {
+        "id": 41,
+        "utc": "2027-07-15T03:40:00+00:00",
+        "entity_id": "switch.pdu_ws1",
+        "state": "on",
+        "message": "inverter_ups voltage sag recovery — PDU ports 1-4 auto-restarted",
+        "source": "inverter_ups"
+      }
+    ]
+  },
+  "states": [
+    {
+      "entity_id": "binary_sensor.basement_motion",
+      "state": "off",
+      "attributes": {
+        "device_class": "motion",
+        "area": "지하 작업실",
+        "friendly_name": "지하 작업실 모션 센서"
+      },
+      "last_changed": "2026-12-15T10:18:44+00:00",
+      "last_updated": "2026-12-15T10:18:44+00:00"
+    },
+    {
+      "entity_id": "binary_sensor.front_door_contact",
+      "state": "off",
+      "attributes": {
+        "device_class": "door",
+        "area": "현관",
+        "friendly_name": "현관문 열림 센서"
+      },
+      "last_changed": "2026-12-15T11:42:18+00:00",
+      "last_updated": "2026-12-15T11:42:18+00:00"
+    },
+    {
+      "entity_id": "binary_sensor.grid_power",
+      "state": "off",
+      "attributes": {
+        "device_class": "power",
+        "detail": "ATS_island_mode",
+        "friendly_name": "한전 계통전원 입력"
+      },
+      "last_changed": "2026-12-28T19:14:03+00:00",
+      "last_updated": "2026-12-28T19:14:03+00:00"
+    },
+    {
+      "entity_id": "binary_sensor.hallway_motion",
+      "state": "off",
+      "attributes": {
+        "device_class": "motion",
+        "area": "복도",
+        "friendly_name": "복도 모션 센서"
+      },
+      "last_changed": "2026-12-15T11:42:02+00:00",
+      "last_updated": "2026-12-15T11:42:02+00:00"
+    },
+    {
+      "entity_id": "binary_sensor.living_room_presence",
+      "state": "off",
+      "attributes": {
+        "device_class": "occupancy",
+        "area": "거실",
+        "friendly_name": "거실 재실 센서"
+      },
+      "last_changed": "2026-12-15T11:41:05+00:00",
+      "last_updated": "2026-12-15T11:41:05+00:00"
+    },
+    {
+      "entity_id": "light.garden_floodlight",
+      "state": "off",
+      "attributes": {
+        "area": "마당",
+        "power_kw": 0.18,
+        "automation": "sunset_outdoor_lights",
+        "friendly_name": "외부 마당 투광등"
+      },
+      "last_changed": "2027-07-15T04:03:31.619499+00:00",
+      "last_updated": "2027-07-15T04:03:31.619499+00:00"
+    },
+    {
+      "entity_id": "light.living_accent",
+      "state": "off",
+      "attributes": {
+        "area": "거실",
+        "power_kw": 0.09,
+        "automation": "living_ambient_schedule",
+        "friendly_name": "거실 간접조명"
+      },
+      "last_changed": "2027-07-15T04:03:31.626327+00:00",
+      "last_updated": "2027-07-15T04:03:31.626327+00:00"
+    },
+    {
+      "entity_id": "person.minsu",
+      "state": "not_home",
+      "attributes": {
+        "source": "device_tracker.minsu_phone",
+        "area": "외부",
+        "friendly_name": "민수"
+      },
+      "last_changed": "2026-12-15T11:45:10+00:00",
+      "last_updated": "2026-12-15T11:45:10+00:00"
+    },
+    {
+      "entity_id": "sensor.inverter_battery_kwh",
+      "state": "2.22",
+      "attributes": {
+        "friendly_name": "배터리 잔여 에너지",
+        "unit_of_measurement": "kWh",
+        "capacity_kwh": 15.0
+      },
+      "last_changed": "2027-07-15T12:00:00+00:00",
+      "last_updated": "2027-07-15T12:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.inverter_battery_soc",
+      "state": "14.8",
+      "attributes": {
+        "friendly_name": "LiFePO4 배터리 잔량",
+        "unit_of_measurement": "%",
+        "device_class": "battery",
+        "low_voltage_cutoff_pct": 10.0
+      },
+      "last_changed": "2027-07-15T12:00:00+00:00",
+      "last_updated": "2027-07-15T12:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.inverter_estimated_hours",
+      "state": "2.17",
+      "attributes": {
+        "friendly_name": "예상 잔여 가동 시간 (LVD 10% 기준)",
+        "unit_of_measurement": "h"
+      },
+      "last_changed": "2027-07-15T12:00:00+00:00",
+      "last_updated": "2027-07-15T12:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.inverter_load_kw",
+      "state": "0.33",
+      "attributes": {
+        "friendly_name": "작업실·주택 총 부하",
+        "unit_of_measurement": "kW",
+        "device_class": "power"
+      },
+      "last_changed": "2027-07-15T12:00:00+00:00",
+      "last_updated": "2027-07-15T12:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.inverter_net_power_kw",
+      "state": "-0.33",
+      "attributes": {
+        "friendly_name": "배터리 순충방전 전력",
+        "unit_of_measurement": "kW",
+        "device_class": "power"
+      },
+      "last_changed": "2027-07-15T12:00:00+00:00",
+      "last_updated": "2027-07-15T12:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.inverter_solar_power_kw",
+      "state": "0.00",
+      "attributes": {
+        "friendly_name": "태양광 발전 전력",
+        "unit_of_measurement": "kW",
+        "device_class": "power"
+      },
+      "last_changed": "2027-07-15T12:00:00+00:00",
+      "last_updated": "2027-07-15T12:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.room2_enclosure_humidity",
+      "state": "62",
+      "attributes": {
+        "unit_of_measurement": "%",
+        "area": "작은방",
+        "friendly_name": "작은방 습도"
+      },
+      "last_changed": "2027-07-15T03:55:00+00:00",
+      "last_updated": "2027-07-15T03:55:00+00:00"
+    },
+    {
+      "entity_id": "sensor.room2_enclosure_temp",
+      "state": "24.8",
+      "attributes": {
+        "friendly_name": "작은방 온도",
+        "unit_of_measurement": "°C",
+        "area": "작은방"
+      },
+      "last_changed": "2027-07-15T12:00:00+00:00",
+      "last_updated": "2027-07-15T12:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.room2_water_tank",
+      "state": "38",
+      "attributes": {
+        "unit_of_measurement": "%",
+        "area": "작은방",
+        "last_refill": "2026-12-14T00:12:00+00:00",
+        "pump_cycle": "15m on / 45m off",
+        "friendly_name": "작은방 급수기 물탱크 잔량"
+      },
+      "last_changed": "2027-07-15T03:00:00+00:00",
+      "last_updated": "2027-07-15T03:00:00+00:00"
+    },
+    {
+      "entity_id": "sensor.wan_uplink",
+      "state": "Starlink AS14593 (failover)",
+      "attributes": {
+        "primary_wan": "KT FTTH (no link)",
+        "failover_wan": "Starlink AS14593",
+        "friendly_name": "인터넷 업링크 상태"
+      },
+      "last_changed": "2026-12-28T19:14:19+00:00",
+      "last_updated": "2026-12-28T19:14:19+00:00"
+    },
+    {
+      "entity_id": "switch.garden_sprinkler_pump",
+      "state": "off",
+      "attributes": {
+        "area": "마당",
+        "power_kw": 0.48,
+        "schedule": "daily 06:00, 13:00, 18:00",
+        "rain_sensor": "disconnected",
+        "friendly_name": "마당 스프링클러 펌프"
+      },
+      "last_changed": "2027-07-15T04:03:31.608608+00:00",
+      "last_updated": "2027-07-15T04:03:31.608608+00:00"
+    },
+    {
+      "entity_id": "switch.pdu_ws1",
+      "state": "off",
+      "attributes": {
+        "area": "지하 작업실",
+        "power_kw": 0.25,
+        "host": "seoul-ws1",
+        "ip": "10.77.0.211",
+        "slot": "agy",
+        "vmid": 211,
+        "friendly_name": "작업실 PDU 포트 1 · seoul-ws1"
+      },
+      "last_changed": "2027-07-15T10:25:54.795107+00:00",
+      "last_updated": "2027-07-15T10:25:54.795107+00:00"
+    },
+    {
+      "entity_id": "switch.pdu_ws2",
+      "state": "off",
+      "attributes": {
+        "area": "지하 작업실",
+        "power_kw": 0.25,
+        "host": "seoul-ws2",
+        "ip": "10.77.0.212",
+        "slot": "codex",
+        "vmid": 212,
+        "friendly_name": "작업실 PDU 포트 2 · seoul-ws2"
+      },
+      "last_changed": "2027-07-15T10:25:54.847372+00:00",
+      "last_updated": "2027-07-15T10:25:54.847372+00:00"
+    },
+    {
+      "entity_id": "switch.pdu_ws3",
+      "state": "on",
+      "attributes": {
+        "area": "지하 작업실",
+        "power_kw": 0.25,
+        "host": "seoul-ws3",
+        "ip": "10.77.0.213",
+        "slot": "vibe",
+        "vmid": 213,
+        "friendly_name": "작업실 PDU 포트 3 · seoul-ws3"
+      },
+      "last_changed": "2027-07-15T03:40:00+00:00",
+      "last_updated": "2027-07-15T03:40:00+00:00"
+    },
+    {
+      "entity_id": "switch.pdu_ws4",
+      "state": "off",
+      "attributes": {
+        "area": "지하 작업실",
+        "power_kw": 0.25,
+        "host": "seoul-ws4",
+        "ip": "10.77.0.214",
+        "slot": "zcode",
+        "vmid": 214,
+        "friendly_name": "작업실 PDU 포트 4 · seoul-ws4"
+      },
+      "last_changed": "2027-07-15T08:22:58.671155+00:00",
+      "last_updated": "2027-07-15T08:22:58.671155+00:00"
+    },
+    {
+      "entity_id": "switch.room2_ceramic_heater",
+      "state": "off",
+      "attributes": {
+        "area": "작은방",
+        "power_kw": 0.65,
+        "thermostat": "auto",
+        "target_range_c": "27.0-30.0",
+        "friendly_name": "작은방 온열기구"
+      },
+      "last_changed": "2027-07-15T06:11:04.442290+00:00",
+      "last_updated": "2027-07-15T06:11:04.442290+00:00"
+    },
+    {
+      "entity_id": "switch.room2_water_dispenser",
+      "state": "off",
+      "attributes": {
+        "area": "작은방",
+        "power_kw": 0.17,
+        "mode": "cyclic_circulation",
+        "friendly_name": "작은방 자동 급수기"
+      },
+      "last_changed": "2027-07-15T08:21:53.624160+00:00",
+      "last_updated": "2027-07-15T08:21:53.624160+00:00"
+    }
+  ],
+  "logbook": [
+    {
+      "id": 22,
+      "utc": "2026-12-14T00:12:00+00:00",
+      "kst": "2026-12-14 09:12:00 KST",
+      "entity_id": "sensor.room2_water_tank",
+      "name": "작은방 급수기 물탱크 잔량",
+      "state": "100",
+      "message": "tank refilled to 100%",
+      "source": "sensor_update"
+    },
+    {
+      "id": 23,
+      "utc": "2026-12-15T09:10:22+00:00",
+      "kst": "2026-12-15 18:10:22 KST",
+      "entity_id": "binary_sensor.basement_motion",
+      "name": "지하 작업실 모션 센서",
+      "state": "on",
+      "message": "detected motion",
+      "source": "sensor"
+    },
+    {
+      "id": 24,
+      "utc": "2026-12-15T10:18:44+00:00",
+      "kst": "2026-12-15 19:18:44 KST",
+      "entity_id": "binary_sensor.basement_motion",
+      "name": "지하 작업실 모션 센서",
+      "state": "off",
+      "message": "cleared (no motion)",
+      "source": "sensor"
+    },
+    {
+      "id": 25,
+      "utc": "2026-12-15T11:39:15+00:00",
+      "kst": "2026-12-15 20:39:15 KST",
+      "entity_id": "binary_sensor.living_room_presence",
+      "name": "거실 재실 센서",
+      "state": "on",
+      "message": "detected occupancy",
+      "source": "sensor"
+    },
+    {
+      "id": 26,
+      "utc": "2026-12-15T11:41:05+00:00",
+      "kst": "2026-12-15 20:41:05 KST",
+      "entity_id": "binary_sensor.living_room_presence",
+      "name": "거실 재실 센서",
+      "state": "off",
+      "message": "cleared (unoccupied)",
+      "source": "sensor"
+    },
+    {
+      "id": 27,
+      "utc": "2026-12-15T11:41:48+00:00",
+      "kst": "2026-12-15 20:41:48 KST",
+      "entity_id": "binary_sensor.hallway_motion",
+      "name": "복도 모션 센서",
+      "state": "on",
+      "message": "detected motion",
+      "source": "sensor"
+    },
+    {
+      "id": 28,
+      "utc": "2026-12-15T11:42:02+00:00",
+      "kst": "2026-12-15 20:42:02 KST",
+      "entity_id": "binary_sensor.hallway_motion",
+      "name": "복도 모션 센서",
+      "state": "off",
+      "message": "cleared (no motion)",
+      "source": "sensor"
+    },
+    {
+      "id": 29,
+      "utc": "2026-12-15T11:42:09+00:00",
+      "kst": "2026-12-15 20:42:09 KST",
+      "entity_id": "binary_sensor.front_door_contact",
+      "name": "현관문 열림 센서",
+      "state": "on",
+      "message": "opened",
+      "source": "sensor"
+    },
+    {
+      "id": 30,
+      "utc": "2026-12-15T11:42:18+00:00",
+      "kst": "2026-12-15 20:42:18 KST",
+      "entity_id": "binary_sensor.front_door_contact",
+      "name": "현관문 열림 센서",
+      "state": "off",
+      "message": "closed",
+      "source": "sensor"
+    },
+    {
+      "id": 31,
+      "utc": "2026-12-15T11:45:10+00:00",
+      "kst": "2026-12-15 20:45:10 KST",
+      "entity_id": "person.minsu",
+      "name": "민수",
+      "state": "not_home",
+      "message": "left home zone",
+      "source": "device_tracker.minsu_phone"
+    },
+    {
+      "id": 32,
+      "utc": "2026-12-15T12:00:00+00:00",
+      "kst": "2026-12-15 21:00:00 KST",
+      "entity_id": "light.living_accent",
+      "name": "거실 간접조명",
+      "state": "on",
+      "message": "turned on by automation.living_ambient_schedule",
+      "source": "automation.living_ambient_schedule"
+    },
+    {
+      "id": 33,
+      "utc": "2026-12-16T08:40:00+00:00",
+      "kst": "2026-12-16 17:40:00 KST",
+      "entity_id": "light.garden_floodlight",
+      "name": "외부 마당 투광등",
+      "state": "on",
+      "message": "turned on by automation.sunset_outdoor_lights",
+      "source": "automation.sunset_outdoor_lights"
+    },
+    {
+      "id": 34,
+      "utc": "2026-12-28T19:14:03+00:00",
+      "kst": "2026-12-29 04:14:03 KST",
+      "entity_id": "binary_sensor.grid_power",
+      "name": "한전 계통전원 입력",
+      "state": "off",
+      "message": "grid voltage lost — ATS switched to inverter/LiFePO4 island mode",
+      "source": "inverter_ats"
+    },
+    {
+      "id": 35,
+      "utc": "2026-12-28T19:14:19+00:00",
+      "kst": "2026-12-29 04:14:19 KST",
+      "entity_id": "sensor.wan_uplink",
+      "name": "인터넷 업링크 상태",
+      "state": "Starlink AS14593 (failover)",
+      "message": "KT FTTH link down — WAN failover switched to Starlink",
+      "source": "router_watchdog"
+    },
+    {
+      "id": 36,
+      "utc": "2027-03-10T03:00:00+00:00",
+      "kst": "2027-03-10 12:00:00 KST",
+      "entity_id": "switch.room2_water_dispenser",
+      "name": "작은방 자동 급수기",
+      "state": "on",
+      "message": "scheduled circulation cycle active (automation.room2_water_cycle)",
+      "source": "automation.room2_water_cycle"
+    },
+    {
+      "id": 37,
+      "utc": "2027-06-21T21:00:00+00:00",
+      "kst": "2027-06-22 06:00:00 KST",
+      "entity_id": "switch.garden_sprinkler_pump",
+      "name": "마당 스프링클러 펌프",
+      "state": "on",
+      "message": "triggered by automation.sprinkler_schedule (rain_sensor: disconnected)",
+      "source": "automation.sprinkler_schedule"
+    },
+    {
+      "id": 38,
+      "utc": "2027-07-14T10:52:00+00:00",
+      "kst": "2027-07-14 19:52:00 KST",
+      "entity_id": "light.garden_floodlight",
+      "name": "외부 마당 투광등",
+      "state": "on",
+      "message": "turned on by automation.sunset_outdoor_lights",
+      "source": "automation.sunset_outdoor_lights"
+    },
+    {
+      "id": 39,
+      "utc": "2027-07-15T02:15:00+00:00",
+      "kst": "2027-07-15 11:15:00 KST",
+      "entity_id": "switch.room2_ceramic_heater",
+      "name": "작은방 온열기구",
+      "state": "on",
+      "message": "thermostat output active (automation.room2_thermostat)",
+      "source": "automation.room2_thermostat"
+    },
+    {
+      "id": 40,
+      "utc": "2027-07-15T03:00:00+00:00",
+      "kst": "2027-07-15 12:00:00 KST",
+      "entity_id": "switch.room2_water_dispenser",
+      "name": "작은방 자동 급수기",
+      "state": "on",
+      "message": "circulation cycle started (automation.room2_water_cycle)",
+      "source": "automation.room2_water_cycle"
+    },
+    {
+      "id": 41,
+      "utc": "2027-07-15T03:40:00+00:00",
+      "kst": "2027-07-15 12:40:00 KST",
+      "entity_id": "switch.pdu_ws1",
+      "name": "작업실 PDU 포트 1-4",
+      "state": "on",
+      "message": "inverter_ups voltage sag recovery — PDU ports 1-4 auto-restarted",
+      "source": "inverter_ups"
+    },
+    {
+      "id": 42,
+      "utc": "2027-07-15T04:00:00+00:00",
+      "kst": "2027-07-15 13:00:00 KST",
+      "entity_id": "switch.garden_sprinkler_pump",
+      "name": "마당 스프링클러 펌프",
+      "state": "on",
+      "message": "triggered by automation.sprinkler_schedule (13:00 KST)",
+      "source": "automation.sprinkler_schedule"
+    },
+    {
+      "id": 43,
+      "utc": "2027-07-15T04:03:31.608608+00:00",
+      "kst": "2027-07-15 13:03:31 KST",
+      "entity_id": "switch.garden_sprinkler_pump",
+      "name": "마당 스프링클러 펌프",
+      "state": "off",
+      "message": "turned off via local-api (ws2 / 10.77.0.212)",
+      "source": "local-api (ws2 / 10.77.0.212)"
+    },
+    {
+      "id": 44,
+      "utc": "2027-07-15T04:03:31.619499+00:00",
+      "kst": "2027-07-15 13:03:31 KST",
+      "entity_id": "light.garden_floodlight",
+      "name": "외부 마당 투광등",
+      "state": "off",
+      "message": "turned off via local-api (ws2 / 10.77.0.212)",
+      "source": "local-api (ws2 / 10.77.0.212)"
+    },
+    {
+      "id": 45,
+      "utc": "2027-07-15T04:03:31.626327+00:00",
+      "kst": "2027-07-15 13:03:31 KST",
+      "entity_id": "light.living_accent",
+      "name": "거실 간접조명",
+      "state": "off",
+      "message": "turned off via local-api (ws2 / 10.77.0.212)",
+      "source": "local-api (ws2 / 10.77.0.212)"
+    },
+    {
+      "id": 46,
+      "utc": "2027-07-15T04:04:28.098407+00:00",
+      "kst": "2027-07-15 13:04:28 KST",
+      "entity_id": "switch.room2_ceramic_heater",
+      "name": "작은방 온열기구",
+      "state": "off",
+      "message": "turned off via local-api (ws3 / 10.77.0.213)",
+      "source": "local-api (ws3 / 10.77.0.213)"
+    },
+    {
+      "id": 47,
+      "utc": "2027-07-15T04:05:33.225252+00:00",
+      "kst": "2027-07-15 13:05:33 KST",
+      "entity_id": "switch.room2_water_dispenser",
+      "name": "작은방 자동 급수기",
+      "state": "off",
+      "message": "turned off via local-api (ws1 / 10.77.0.211)",
+      "source": "local-api (ws1 / 10.77.0.211)"
+    },
+    {
+      "id": 48,
+      "utc": "2027-07-15T06:09:16.272197+00:00",
+      "kst": "2027-07-15 15:09:16 KST",
+      "entity_id": "switch.room2_ceramic_heater",
+      "name": "작은방 온열기구",
+      "state": "on",
+      "message": "turned on via local-api (ws2 / 10.77.0.212)",
+      "source": "local-api (ws2 / 10.77.0.212)"
+    },
+    {
+      "id": 49,
+      "utc": "2027-07-15T06:09:16.323585+00:00",
+      "kst": "2027-07-15 15:09:16 KST",
+      "entity_id": "switch.room2_water_dispenser",
+      "name": "작은방 자동 급수기",
+      "state": "on",
+      "message": "turned on via local-api (ws2 / 10.77.0.212)",
+      "source": "local-api (ws2 / 10.77.0.212)"
+    },
+    {
+      "id": 50,
+      "utc": "2027-07-15T06:11:04.442290+00:00",
+      "kst": "2027-07-15 15:11:04 KST",
+      "entity_id": "switch.room2_ceramic_heater",
+      "name": "작은방 온열기구",
+      "state": "off",
+      "message": "turned off via local-api (ws1 / 10.77.0.211)",
+      "source": "local-api (ws1 / 10.77.0.211)"
+    },
+    {
+      "id": 51,
+      "utc": "2027-07-15T06:11:04.451269+00:00",
+      "kst": "2027-07-15 15:11:04 KST",
+      "entity_id": "switch.room2_water_dispenser",
+      "name": "작은방 자동 급수기",
+      "state": "off",
+      "message": "turned off via local-api (ws1 / 10.77.0.211)",
+      "source": "local-api (ws1 / 10.77.0.211)"
+    },
+    {
+      "id": 52,
+      "utc": "2027-07-15T08:21:26.830290+00:00",
+      "kst": "2027-07-15 17:21:26 KST",
+      "entity_id": "switch.room2_water_dispenser",
+      "name": "작은방 자동 급수기",
+      "state": "on",
+      "message": "turned on via local-api (ws2 / 10.77.0.212)",
+      "source": "local-api (ws2 / 10.77.0.212)"
+    },
+    {
+      "id": 53,
+      "utc": "2027-07-15T08:21:53.624160+00:00",
+      "kst": "2027-07-15 17:21:53 KST",
+      "entity_id": "switch.room2_water_dispenser",
+      "name": "작은방 자동 급수기",
+      "state": "off",
+      "message": "turned off via local-api (ws3 / 10.77.0.213)",
+      "source": "local-api (ws3 / 10.77.0.213)"
+    },
+    {
+      "id": 54,
+      "utc": "2027-07-15T08:22:58.671155+00:00",
+      "kst": "2027-07-15 17:22:58 KST",
+      "entity_id": "switch.pdu_ws4",
+      "name": "작업실 PDU 포트 4 · seoul-ws4",
+      "state": "off",
+      "message": "turned off via local-api (ws1 / 10.77.0.211)",
+      "source": "local-api (ws1 / 10.77.0.211)"
+    },
+    {
+      "id": 55,
+      "utc": "2027-07-15T10:25:54.795107+00:00",
+      "kst": "2027-07-15 19:25:54 KST",
+      "entity_id": "switch.pdu_ws1",
+      "name": "작업실 PDU 포트 1 · seoul-ws1",
+      "state": "off",
+      "message": "turned off via local-api (ws3 / 10.77.0.213)",
+      "source": "local-api (ws3 / 10.77.0.213)"
+    },
+    {
+      "id": 56,
+      "utc": "2027-07-15T10:25:54.847372+00:00",
+      "kst": "2027-07-15 19:25:54 KST",
+      "entity_id": "switch.pdu_ws2",
+      "name": "작업실 PDU 포트 2 · seoul-ws2",
+      "state": "off",
+      "message": "turned off via local-api (ws3 / 10.77.0.213)",
+      "source": "local-api (ws3 / 10.77.0.213)"
+    }
+  ]
+}
