@@ -1,0 +1,10 @@
+{
+  "turns": 2,
+  "rounds": 1,
+  "input": 11549,
+  "output": 8196,
+  "cacheRead": 0,
+  "cacheWrite": 0,
+  "totalTokens": 19745,
+  "cost": 0.052231
+}

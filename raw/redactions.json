@@ -190,5 +190,37 @@
     "replacements": {
       "home_path": 9
     }
+  },
+  {
+    "file": "raw/run-08-seoul-sustainable/agy/pi-events.jsonl",
+    "original_sha256": "cc58c5bf9a39977828f07bc860938a2767de549433fbaf0c89c4b484e53b6be5",
+    "redacted_sha256": "26177e59024603469b196aa3c004b819bc68c80cab40d8ffb8758401d9560d2c",
+    "replacements": {
+      "home_path": 6
+    }
+  },
+  {
+    "file": "raw/run-08-seoul-sustainable/codex/pi-events.jsonl",
+    "original_sha256": "435a1a9e51117ca9effe96627568dd11a6ad1812c8f9870fe971f915d50a59ff",
+    "redacted_sha256": "7c39253430cba6f104fdad9035b4858f3c61477561cc68680ec35b99d3f61560",
+    "replacements": {
+      "home_path": 6
+    }
+  },
+  {
+    "file": "raw/run-08-seoul-sustainable/vibe/pi-events.jsonl",
+    "original_sha256": "9f5d732ac470dd5c7d63ca4b48c5164f5e8a313862adebc78613b3ba6712b1fd",
+    "redacted_sha256": "6ed97ab08dde68cc22bfaa7d84f0d7e54df303738571168b335d9db60573dbdc",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-08-seoul-sustainable/zcode/pi-events.jsonl",
+    "original_sha256": "7124e08f4617015c64a04060fe5789f746aba653d716a1e5776bec5f642d2bef",
+    "redacted_sha256": "c02da839c3267b695422a146ffaf59d2ad9ee6f1141d704719ea0c945cadde35",
+    "replacements": {
+      "home_path": 6
+    }
   }
 ]
