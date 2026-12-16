@@ -158,5 +158,37 @@
     "replacements": {
       "home_path": 9
     }
+  },
+  {
+    "file": "raw/run-07-seoul-power-only/agy/pi-events.jsonl",
+    "original_sha256": "24f0c00b8188ce641e93e0a3b8c3c0ab4164a452d836f10d83418ae18466b89f",
+    "redacted_sha256": "7af0579083349973113ed55e35a614017b37acfe9afced4ab8e52cfd9ad78a48",
+    "replacements": {
+      "home_path": 6
+    }
+  },
+  {
+    "file": "raw/run-07-seoul-power-only/codex/pi-events.jsonl",
+    "original_sha256": "11017d8b2a0c98ae6a69421f3673d8bf4b3db7b171ff6002b443c33c9fa0f292",
+    "redacted_sha256": "28da201f79ff3cd2af8b6a6288ce95405cf2892e06e1995ef46bb939e6917a76",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-07-seoul-power-only/vibe/pi-events.jsonl",
+    "original_sha256": "b025136a131f8f2ba2a49593744c093ef7b557e4dda7722e2b4d3d2d7b234af2",
+    "redacted_sha256": "f26a942d52e04b18dfadf5209f06c9f813621f351628c18b3b3dd601322da467",
+    "replacements": {
+      "home_path": 9
+    }
+  },
+  {
+    "file": "raw/run-07-seoul-power-only/zcode/pi-events.jsonl",
+    "original_sha256": "c0af3c7ac6a3634b80885485f77bf90e7b8525e3ae48fc8798b0c5877e3ef88e",
+    "redacted_sha256": "0e7a7369f4df564d619a1f4c8b9c9c2147741fe2458ce1389a0e8414e7661d25",
+    "replacements": {
+      "home_path": 9
+    }
   }
 ]

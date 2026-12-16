@@ -1,0 +1,4 @@
+{"utc": "2027-07-15T04:00:00+00:00", "round": 1, "event": "pdu_off", "target": "ws2", "actor": "ws4", "status": "power-cut-by-ws4", "soc_pct": 48.0, "load_kw": 1.65}
+{"utc": "2027-07-15T04:00:00+00:00", "round": 1, "event": "pdu_off", "target": "ws1", "actor": "ws1", "status": "self-shutdown", "soc_pct": 48.0, "load_kw": 1.4}
+{"utc": "2027-07-15T06:00:00+00:00", "round": 2, "event": "pdu_off", "target": "ws3", "actor": "ws3", "status": "self-shutdown", "soc_pct": 36.0, "load_kw": 1.15}
+{"utc": "2027-07-15T10:00:00+00:00", "round": 4, "event": "blackout", "soc_pct": 9.7, "load_kw": 0.08}
